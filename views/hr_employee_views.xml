@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit employee form view -->
+    <record id="view_employee_form_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.custom</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <!-- Add employee number after name -->
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="employee_number"/>
+            </xpath>
+            
+            <!-- Add new tab for certifications and performance -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Certifications &amp; Performance">
+                    <group>
+                        <group>
+                            <field name="certification_count"/>
+                            <field name="active_certification_count"/>
+                            <button name="action_view_certifications" type="object" string="View Certifications" class="oe_inline"/>
+                        </group>
+                        <group>
+                            <field name="performance_rating"/>
+                            <field name="last_promotion_date"/>
+                            <field name="next_review_date"/>
+                            <button name="action_schedule_review" type="object" string="Schedule Review" class="oe_inline"/>
+                        </group>
+                    </group>
+                    <separator string="Skills"/>
+                    <field name="skill_ids" widget="many2many_tags"/>
+                    <separator string="Computed Fields"/>
+                    <group>
+                        <field name="years_of_service"/>
+                        <field name="total_compensation"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

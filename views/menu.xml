@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top menu -->
+    <menuitem id="menu_custom_hr_root"
+              name="Custom HR"
+              sequence="10"
+              web_icon="custom_hr_module,static/description/icon.png"/>
+    
+    <!-- Employee menu -->
+    <menuitem id="menu_hr_employee_custom"
+              name="Employees"
+              parent="menu_custom_hr_root"
+              action="hr.open_view_employee_list_my"
+              sequence="1"/>
+    
+    <!-- Certifications menu -->
+    <menuitem id="menu_hr_certification"
+              name="Certifications"
+              parent="menu_custom_hr_root"
+              action="action_hr_certification"
+              sequence="2"/>
+    
+    <!-- Performance menu -->
+    <menuitem id="menu_hr_performance"
+              name="Performance"
+              parent="menu_custom_hr_root"
+              action="action_hr_performance"
+              sequence="3"/>
+    
+    <!-- Skills menu -->
+    <menuitem id="menu_hr_skill"
+              name="Skills"
+              parent="menu_custom_hr_root"
+              action="action_hr_skill"
+              sequence="4"/>
+    
+    <!-- Actions -->
+    <record id="action_hr_certification" model="ir.actions.act_window">
+        <field name="name">Certifications</field>
+        <field name="res_model">hr.certification</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+    <record id="action_hr_performance" model="ir.actions.act_window">
+        <field name="name">Performance Reviews</field>
+        <field name="res_model">hr.performance</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+    <record id="action_hr_skill" model="ir.actions.act_window">
+        <field name="name">Skills</field>
+        <field name="res_model">hr.skill</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
